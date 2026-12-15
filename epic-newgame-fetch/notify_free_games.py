@@ -42,7 +42,7 @@ def get_current_free_games():
         if offers:
             title = game.get("title", "Unknown title")
             slug = (
-                game.get("catalogNs", {}).get("mappings", [{}])[0].get("pageSlug")
+                    ((game.get("catalogNs") or {}).get("mappings") or [{}])[0].get("pageSlug")
                 or game.get("productSlug")
                 or game.get("urlSlug")
             )
